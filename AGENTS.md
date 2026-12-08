@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Spots
+- The spots table has no direct grants to anon; all access goes through SECURITY DEFINER RPCs (create_spot, peek_spot, open_spot) called from src/lib/spots.functions.ts. Why: expiry and one-time deletion are enforced in the database.
+- /s/$token loads via peek_spot (no coordinates) and one-time spots need an explicit "Reveal" tap. Why: link-preview bots must not consume one-time spots.
+- Never add cookies, analytics or IP/user-agent logging. Why: core privacy promise.

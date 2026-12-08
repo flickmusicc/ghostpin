@@ -9,7 +9,7 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
  * Design system definition.
@@ -75,12 +75,12 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.15 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.18 0 0);
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -108,7 +108,8 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
+@media (prefers-color-scheme: dark) {
+:root {
   color-scheme: dark;
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
@@ -143,6 +144,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
+}
 
 @layer base {
   * {
@@ -154,3 +156,17 @@
     color: var(--color-foreground);
   }
 }
+
+.spot-pin {
+  width: 28px; height: 40px;
+  background: var(--spot);
+  clip-path: path("M14 0C6.3 0 0 6.1 0 13.7 0 24 14 40 14 40s14-16 14-26.3C28 6.1 21.7 0 14 0z");
+  position: relative;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+}
+.spot-pin::after {
+  content: ""; position: absolute; left: 9px; top: 9px; width: 10px; height: 10px;
+  border-radius: 9999px; background: var(--background);
+}
+:root { --spot: oklch(0.6 0.22 27); }
+.leaflet-container { font-family: inherit; background: var(--muted); }
