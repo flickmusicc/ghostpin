@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CzIVES0t.js";import{t}from"./s._token-CszeqNBW.js";var n=e(),r=({error:e})=>(0,n.jsx)(t,{detail:e instanceof Error?e.message:``});export{r as errorComponent};

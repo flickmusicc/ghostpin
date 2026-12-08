@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CzIVES0t.js";import{t}from"./s._token-CszeqNBW.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as notFoundComponent};
