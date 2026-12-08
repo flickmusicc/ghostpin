@@ -86,7 +86,6 @@ function SpotView({ spot }: { spot: Spot }) {
   const links = [
     { label: "Open in Apple Maps", href: `https://maps.apple.com/?daddr=${ll}` },
     { label: "Open in Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${ll}` },
-    { label: "Open in Waze", href: `https://waze.com/ul?ll=${ll}&navigate=yes` },
   ];
   return (
     <Shell>
@@ -144,7 +143,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-lg flex-col gap-4 px-4 py-8">
       <Link to="/" className="text-sm font-semibold tracking-tight">
-        Pinpoint
+        Shared GhostPin
       </Link>
       {children}
     </main>

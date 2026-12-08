@@ -158,15 +158,18 @@
 }
 
 .spot-pin {
-  width: 28px; height: 40px;
+  width: 28px;
+  height: 40px;
   background: var(--spot);
   clip-path: path("M14 0C6.3 0 0 6.1 0 13.7 0 24 14 40 14 40s14-16 14-26.3C28 6.1 21.7 0 14 0z");
   position: relative;
+  transform: scale(0.75);
+  transform-origin: bottom center;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
 }
 .spot-pin::after {
   content: ""; position: absolute; left: 9px; top: 9px; width: 10px; height: 10px;
   border-radius: 9999px; background: var(--background);
 }
-:root { --spot: oklch(0.6 0.22 27); }
+:root { --spot: oklch(0.9176 0 265.75); }
 .leaflet-container { font-family: inherit; background: var(--muted); }

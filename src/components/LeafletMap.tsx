@@ -19,13 +19,18 @@ export default function LeafletMap({ center, zoom = 15, interactive = true, mark
     void import("leaflet").then((L) => {
       if (cancelled || !el.current) return;
       map = L.map(el.current, { zoomControl: false, attributionControl: true }).setView(center, zoom);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 19,
-        attribution: "© OpenStreetMap contributors",
+        attribution: "",
       }).addTo(map);
       if (interactive) L.control.zoom({ position: "bottomright" }).addTo(map);
       if (marker) {
-        const icon = L.divIcon({ className: "", html: '<div class="spot-pin"></div>', iconSize: [28, 40], iconAnchor: [14, 38] });
+	const icon = L.divIcon({
+  	className: "",
+  	html: '<div class="spot-pin"></div>',
+  	iconSize: [21, 30],
+  	iconAnchor: [10.5, 28.5],
+	});
         L.marker(center, { icon }).addTo(map);
       }
       const m = map;

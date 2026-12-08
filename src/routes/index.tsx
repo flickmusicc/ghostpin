@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pinpoint — Share a spot privately" },
+      { title: "GhostPin" },
       { name: "description", content: "Drop a pin, get a private link that expires. No accounts, no tracking." },
-      { property: "og:title", content: "Pinpoint — Share a spot privately" },
+      { property: "og:title", content: "GhostPin" },
       { property: "og:description", content: "Drop a pin, get a private link that expires. No accounts, no tracking." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -54,12 +54,10 @@ function Home() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-lg flex-col gap-5 px-4 py-8">
       <header className="flex items-center gap-2">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-          <MapPin className="h-4 w-4" />
-        </span>
+  	<img src="/favicon.ico" alt="" className="h-9 w-9 object-contain" />
         <div>
-          <h1 className="text-lg font-semibold tracking-tight">Pinpoint</h1>
-          <p className="text-xs text-muted-foreground">Private spots that disappear. No accounts, no tracking.</p>
+          <h1 className="text-lg font-semibold tracking-tight">GhostPin</h1>
+          <p className="text-xs text-muted-foreground">Anonymously share a location.</p>
         </div>
       </header>
 
@@ -89,7 +87,7 @@ function Home() {
             value={note}
             maxLength={140}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Optional landmark note (e.g., 'Red bench by the north entrance')"
+            placeholder="Optional landmark note"
             className="h-11 rounded-xl border bg-background px-3 text-sm outline-hidden placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
           />
           <span className="self-end text-xs text-muted-foreground">{note.length}/140</span>
@@ -131,7 +129,8 @@ function Home() {
       <CodeEntry />
 
       <footer className="pt-2 text-center text-xs text-muted-foreground">
-        We store only the pin, your note and the expiry. No cookies, no analytics.
+        We store only the pin, your note and the expiry. No cookies, no analytics. <br />
+        Made by <a href="https://flickmusic.xyz">Flick</a>
       </footer>
     </main>
   );
